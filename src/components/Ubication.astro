@@ -1,0 +1,128 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import Map from './Map.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<script>
+
+    import gsap from "gsap";
+        
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    gsap.registerPlugin(ScrollTrigger)
+
+    const ubicationTitle = document.querySelectorAll('.ubication-title > span');
+    const ubicationText = document.querySelectorAll('.ubication-text');
+    const fifthSection = document.querySelector('.fifth-section');
+    const mapButton = document.querySelector('.map-button');
+
+
+    //Function for the animation of the title
+    gsap.fromTo(ubicationTitle,
+        {
+            opacity: 0,
+            yPercent: 120,
+            scaleY: 2.3,
+            scaleX: 0.7,
+            transformOrigin: '50% 0%',
+            'will-change': 'opacity, transform',
+        },
+        {
+            opacity: 1,
+            yPercent: 0,
+            scaleY: 1,
+            scaleX: 1,
+            duration: 0.1,
+            ease: 'back.inOut(2)',
+            stagger: 0.03,
+            scrollTrigger: {
+                trigger: '.ubication-title', 
+                start: 'top 30%',
+                end: 'bottom 30%',
+                scrub: true,
+            }
+        }
+    );
+    
+    //Function for the animation of the svg map
+    ScrollTrigger.create({
+        trigger: fifthSection,
+        start: 'top top', 
+        end: 'bottom bottom',
+        onEnter: () => {
+            document.querySelectorAll('.fill-animation > g > path').forEach(item => item.classList.add('animate-fill'));
+        },
+    });
+
+    //Function for the animation of the text
+    gsap.fromTo(ubicationText,
+        {
+            opacity: 0,
+            'will-change': 'opacity',
+        },
+        {
+            opacity: 1,
+            duration: 0.1,
+            scrollTrigger: {
+                trigger: '.ubication-title',
+                start: 'top 25%',
+                end: 'bottom 50%',
+                scrub: true,
+            }
+        }
+    );
+
+    //Function for the animation of the button 
+    gsap.fromTo(mapButton,
+        {
+            opacity: 0,
+            'will-change': 'opacity',
+        },
+        {
+            opacity: 1,
+            duration: 0.1,
+            scrollTrigger: {
+                trigger: mapButton,
+                start: 'top 25%',
+                end: 'bottom 50%',
+                scrub: true,
+            }
+        }
+    );
+</script>
+
+<section id={t('url.ubication')} class="fifth-section bg-yellow p-[25px] md:p-[50px] rounded-[25px_25px_0_0]">
+    <h2 set:html={t('ubication.title')} class="ubication-title font-condensed font-bold text-black text-[40px] leading-[42px] md:text-[50px] xl:text-[60px] m-[0px]"/>
+    <div class="block md:hidden">
+        <div class="grid gap-y-[15px] my-[25px]">
+            <h3 class="ubication-text font-condensed font-bold text-black text-[20px] m-[0px]">{t('ubication.firstSubtitle')}</h3>
+            <p class="ubication-text font-sans font-normal text-black text-[15px] xl:text-[20px] leading-[17px] xl:leading-[22px] m-[0px]">
+                {t('ubication.firstText')}
+            </p>
+        </div>
+        <div class="grid gap-y-[15px]">
+            <h3 class="ubication-text font-condensed font-bold text-black text-[20px] m-[0px]">{t('ubication.secondSubtitle')}</h3>
+            <p class="ubication-text font-sans font-normal text-black text-[15px] xl:text-[20px] leading-[17px] xl:leading-[22px] m-[0px]">
+                {t('ubication.secondText')}
+            </p>
+        </div>
+    </div>
+    <div class="hidden md:flex mt-[50px]">
+        <div class="w-5/12 grid gap-y-[10px]">
+            <h3 class="ubication-text font-condensed font-bold text-black text-[20px] md:text-[25px] xl:text-[30px] m-[0px]">{t('ubication.firstSubtitle')}</h3>
+            <p class="ubication-text font-sans font-normal text-black text-[15px] leading-[17px] m-[0px]">
+                {t('ubication.firstText')}
+            </p>
+        </div>
+        <div class="w-2/12"></div>
+        <div class="w-5/12 grid gap-y-[10px]">
+            <h3 class="ubication-text font-condensed font-bold text-black text-[20px] md:text-[25px] xl:text-[30px] m-[0px]">{t('ubication.secondSubtitle')}</h3>
+            <p class="ubication-text font-sans font-normal text-black text-[15px] leading-[17px] m-[0px]">
+                {t('ubication.secondText')}
+            </p>
+        </div>
+    </div>
+    <Map/>
+</section>

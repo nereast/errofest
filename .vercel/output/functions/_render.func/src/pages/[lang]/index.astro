@@ -1,0 +1,52 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Discover from "../../components/Discover.astro";
+import ImageGrid from "../../components/ImageGrid.astro";
+import EventCard from "../../components/EventCard.astro";
+import "../../styles/global.css";
+import data from "../../data/events.json";
+import Ubication from "../../components/Ubication.astro";
+import Cta from "../../components/CTA.astro";
+import FAQS from "../../components/FAQS.astro";
+import Footer from "../../components/Footer.astro";
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+let lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+
+
+
+
+<Layout>
+    <Header></Header>
+    <Discover></Discover>
+    <ImageGrid/>
+    <div class="mb-[50px] xl:mb-[100px]"/>
+    <section id={t('url.program')} class="px-[25px] md:px-[50px] md:flex md:flex-col lg:flex-row">
+      <div class="w-full lg:w-4/12">
+        <h3 class="text-black text-bold font-condensed text-[40px] md:text-[50px] xl:text-[60px] leading-[42px] md:leading-[52px] xl:leading-[62px] m-[0px] mb-[25px]"> 
+          {t('program.title')}
+        </h3>
+      </div>
+      <div class="w-full lg:w-8/12">
+        {Object.values(data).map((evento) => (
+          <EventCard actualLanguage={lang} data={evento}></EventCard>
+          
+        ))}
+      </div>
+    </section>
+    <div class="mb-[50px] xl:mb-[100px]"/>
+    <Ubication/>
+    <div class="mb-[50px] xl:mb-[100px]"/>
+    <Cta/>
+    <div class="mb-[50px] xl:mb-[100px]"/>
+    <FAQS/>
+    <div class="mb-[50px] xl:mb-[100px]"/>
+
+    <Footer/>
+</Layout>
+
+

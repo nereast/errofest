@@ -1,0 +1,171 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<script>
+
+    import gsap from "gsap";
+        
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    gsap.registerPlugin(ScrollTrigger)
+
+    const ctaTitle = document.querySelectorAll('.cta-title > span');
+    const ctaText = document.querySelectorAll('.cta-text');
+    const ctaButtons = document.querySelectorAll('.cta-button > button');
+
+    //Function for the animation of the title
+    gsap.fromTo(ctaTitle,
+        {
+            opacity: 0,
+            yPercent: 120,
+            scaleY: 2.3,
+            scaleX: 0.7,
+            transformOrigin: '50% 0%',
+            'will-change': 'opacity, transform',
+        },
+        {
+            opacity: 1,
+            yPercent: 0,
+            scaleY: 1,
+            scaleX: 1,
+            duration: 2,
+            ease: 'back.inOut(2)',
+            stagger: 0.03,
+            scrollTrigger: {
+                trigger: '.sixth-section', 
+                start: 'top 30%',
+                end: 'bottom 100%',
+                scrub: true,
+            }
+        }
+    );
+
+    //Function for the animation of the text
+    gsap.fromTo(ctaText,
+        {
+            opacity: 0,
+            'will-change': 'opacity',
+        },
+        {
+            opacity: 1,
+            duration: 0.5,
+            scrollTrigger: {
+                trigger: '.sixth-section',
+                start: 'top 25%',
+                end: 'bottom 70%',
+                scrub: true,
+            }
+        }
+    );
+
+
+    //Function for the animation of the buttons
+    gsap.fromTo(ctaButtons,
+        {
+            opacity: 0,
+            'will-change': 'opacity',
+        },
+        {
+            opacity: 1,
+            duration: 0.5,
+            scrollTrigger: {
+                trigger: '.sixth-section',
+                start: 'top 25%',
+                end: 'bottom 50%',
+                scrub: true,
+            }
+        }
+    );
+
+</script>
+
+
+<section class="sixth-section bg-no-repeat bg-cover bg-center bg-cta rounded-[25px] md:rounded-[50px] p-[25px] md:p-[50px] mx-[25px] md:mx-[50px] xl:my-[100px]">
+    <div class="grid md:hidden gap-y-[15px]">
+        <h2 set:html={t('cta.title')}  class="cta-title font-condensed font-bold text-white text-[40px] leading-[42px] md:text-[50px] xl:text-[60px] m-[0px]"/>
+        <h4 class="cta-text font-sans font-[400] text-white text-[20px] md:text-[25px] xl:text-[30px] leading-[22px] md:leading-[27px] xl:leading-[32px] m-[0px]">
+            {t('cta.text')}
+            <strong>{t('cta.boldText')}</strong>
+        </h4>
+        <p class="cta-text font-sans font-normanl text-white text-[15px] leading-[17px] m-[0px]">
+            <strong>{t('cta.boldSubtitle')}</strong>
+            {t('cta.subtitle')}
+        </p>
+        <div class="cta-button grid gap-y-[10px]">
+            <button class="button button--kari bg-white border-[3px] border-black">
+                <span class="text-black">{t('cta.firstBtn')}</span>
+                <div class="marquee" aria-hidden="true">
+                    <div class="marquee__inner">
+                        <span class="text-black">{t('cta.firstBtn')}</span>
+                        <span class="text-black">{t('cta.firstBtn')}</span>
+                        <span class="text-black">{t('cta.firstBtn')}</span>
+                        <span class="text-black">{t('cta.firstBtn')}</span>
+                    </div>
+                </div>
+            </button>
+            <button class="button button--kari bg-black border-[3px] border-white">
+                <span class="text-white">{t('cta.secondBtn')}</span>
+                <div class="marquee" aria-hidden="true">
+                    <div class="marquee__inner">
+                        <span class="text-white">{t('cta.secondBtn')}</span>
+                        <span class="text-white">{t('cta.secondBtn')}</span>
+                        <span class="text-white">{t('cta.secondBtn')}</span>
+                        <span class="text-white">{t('cta.secondBtn')}</span>
+                    </div>
+                </div>
+            </button> 
+        </div>
+    </div>
+
+    <div class="hidden md:flex flex-col">
+        <div class="flex md:h-[539px]">
+            <div class="w-6/12">
+                <h2 set:html={t('cta.title')} class="cta-title font-condensed font-bold text-white text-[40px] md:text-[50px] md:leading-[52px] xl:text-[60px] m-[0_0_25px_0]"/>
+                <h4 class="cta-text font-sans font-[400] text-white text-[20px] md:text-[25px] xl:text-[30px] leading-[22px] md:leading-[27px] xl:leading-[32px] m-[0px]">
+                    {t('cta.text')}
+                    <strong>{t('cta.boldText')}</strong>
+                </h4>
+            </div>
+            <div class="w-6/12 h-auto grid content-end">
+                <div class="grid content-end">
+                    <p class="cta-text font-sans font-normanl text-white text-[15px] xl:text-[20px] leading-[17px] md:leading-[22px] m-[0px] !mb-[25px]">
+                        <strong>{t('cta.boldSubtitle')}</strong>
+                        {t('cta.subtitle')}
+                    </p>
+                    <div class="flex cta-button">
+                        <button class="button button--kari bg-white border-[3px] border-black !mr-[25px]">
+                            <span class="text-black">{t('cta.firstBtn')}</span>
+                            <div class="marquee" aria-hidden="true">
+                                <div class="marquee__inner">
+                                    <span class="text-black">{t('cta.firstBtn')}</span>
+                                    <span class="text-black">{t('cta.firstBtn')}</span>
+                                    <span class="text-black">{t('cta.firstBtn')}</span>
+                                    <span class="text-black">{t('cta.firstBtn')}</span>
+                                </div>
+                            </div>
+                        </button>
+                        <button class="button button--kari bg-black border-[3px] border-white">
+                            <span class="text-white">{t('cta.secondBtn')}</span>
+                            <div class="marquee" aria-hidden="true">
+                                <div class="marquee__inner">
+                                    <span class="text-white">{t('cta.secondBtn')}</span>
+                                    <span class="text-white">{t('cta.secondBtn')}</span>
+                                    <span class="text-white">{t('cta.secondBtn')}</span>
+                                    <span class="text-white">{t('cta.secondBtn')}</span>
+                                </div>
+                            </div>
+                        </button> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+
+

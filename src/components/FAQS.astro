@@ -1,0 +1,194 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<script>
+
+    import gsap from "gsap";
+        
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    gsap.registerPlugin(ScrollTrigger)
+
+    const seventhSection = document.querySelector('.seventh-section');
+    const faqsTitle = document.querySelectorAll('.faqs-title > span');
+    const faqsText = document.querySelectorAll('.faqs-text');
+    const faqsCard = document.querySelectorAll('.faqs-grid > div');
+    const middleIndex = Math.floor(faqsCard?.length / 2);
+
+    //Function for the animation of the faqs title
+    gsap.fromTo(faqsTitle,
+        {
+            opacity: 0,
+            yPercent: 120,
+            scaleY: 2.3,
+            scaleX: 0.7,
+            transformOrigin: '50% 0%',
+            'will-change': 'opacity, transform',
+        },
+        {
+            opacity: 1,
+            yPercent: 0,
+            scaleY: 1,
+            scaleX: 1,
+            duration: 2,
+            ease: 'back.inOut(2)',
+            stagger: 0.03,
+            scrollTrigger: {
+                trigger: '.seventh-section', 
+                start: 'top 30%',
+                end: 'bottom 80%',
+                scrub: true,
+            }
+        }
+    );
+
+    //Function for the animation of the text
+    gsap.fromTo(faqsText,
+        {
+            opacity: 0,
+            'will-change': 'opacity',
+        },
+        {
+            opacity: 1,
+            duration: 0.1,
+            scrollTrigger: {
+                trigger: '.seventh-section',
+                start: 'top 25%',
+                end: 'bottom 50%',
+                scrub: true,
+            }
+        }
+    );
+
+
+    // Function to animate the faqs grid
+    gsap.timeline({
+        defaults: {
+            ease: 'power3',
+            duration: 1
+        },
+        scrollTrigger: {
+            trigger: seventhSection,
+            start: 'top 10%',
+            end: 'bottom bottom',
+            scrub: 0.5,
+        }
+        })
+        .from(faqsCard, {
+        stagger: {
+            amount: 0.3,
+            from: 'top 10%'
+        },
+        y: window.innerHeight,
+        transformOrigin: '50% 0%',
+        rotation: pos => {
+            const distanceFromCenter = Math.abs(pos - middleIndex);
+            return pos < middleIndex ? distanceFromCenter * 3 : distanceFromCenter * -3;
+        },
+    })  
+
+</script>
+
+<section id={t('url.faqs')} class="seventh-section px-[25px] md:px-[50px] xl:rounded-[50px_50px_0_0]">
+    <div class="grid md:hidden gap-y-[15px]">
+        <h2 set:html={t('faqs.title')} class="faqs-title font-condensed font-bold text-black text-[40px] md:text-[50px] xl:text-[60px] leading-[42px] m-[0px]"/>
+        <h4 class="faqs-text font-sans font-[400] text-black text-[20px] leading-[22px] m-[0px] pb-[15px]">
+            {t('faqs.subtitle')}
+        </h4>
+
+        <div class="faqs-grid grid gap-y-[20px]">
+            <div class="faqs-card rounded-[25px] p-[25px] bg-orange grid gap-y-[15px]">
+                <h4
+                    class="font-condensed font-bold text-white text-[20px] leading-[22px] m-[0px]"
+                >
+                {t('faqs.firstQuestion')}
+                </h4>
+                <p
+                    class="font-sans font-[400px] text-white text-[15px] leading-[17px] m-[0px]"
+                >
+                    {t('faqs.firstAnswer')}
+                </p>
+            </div>
+            <div class="faqs-card rounded-[25px] p-[25px] bg-orange grid gap-y-[15px]">
+                <h4
+                    class="font-condensed font-bold text-white text-[20px] leading-[22px] m-[0px]"
+                >
+                    {t('faqs.secondQuestion')}
+                </h4>
+                <p
+                    class="font-sans font-[400px] text-white text-[15px] leading-[17px] m-[0px]"
+                >
+                    {t('faqs.secondAnswer')}
+                </p>
+            </div>
+            <div class="faqs-card rounded-[25px] p-[25px] bg-orange grid gap-y-[15px]">
+                <h4
+                    class="font-condensed font-bold text-white text-[20px] leading-[22px] m-[0px]"
+                >
+                    {t('faqs.thirdQuestion')}
+                </h4>
+                <p
+                    class="font-sans font-[400px] text-white text-[15px] leading-[17px] m-[0px]"
+                >
+                    {t('faqs.thirdAnswer')}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hidden xl:block">
+
+        <div class="flex flex-col">
+            <div class="w-10/12">
+                <h2 set:html={t('faqs.title')} class="faqs-title font-condensed font-bold text-black text-[40px] md:text-[50px] xl:text-[60px] leading-[42px] m-[0px] mb-[25px]"/>
+                <h4 class="faqs-text font-sans font-[400] text-black text-[20px] md:text-[25px] xl:text-[30px] leading-[22px] md:leading-[27px] xl:leading-[32px] m-[0px] pb-[15px]">
+                    {t('faqs.subtitle')}
+                </h4>
+            </div>
+        </div>
+
+        <div class="faqs-grid grid grid-cols-3 gap-x-[25px] mt-[25px]">
+            <div class="faqs-card rounded-[25px] md:rounded-[50px] p-[25px] bg-orange grid gap-y-[15px]">
+                <h4
+                    class="font-condensed font-bold text-white text-[20px] md:text-[25px] xl:text-[30px] leading-[22px] md:leading-[27px] xl:leading-[32px] m-[0px]"
+                >
+                    {t('faqs.firstQuestion')}
+                </h4>
+                <p
+                    class="font-sans font-[400px] text-white text-[15px] xl:text-[20px] leading-[17px] xl:leading-[22px] m-[0px]"
+                >
+                    {t('faqs.firstAnswer')}
+                </p>
+            </div>
+            <div class="faqs-card rounded-[25px] md:rounded-[50px] p-[25px] bg-orange grid gap-y-[15px]">
+                <h4
+                    class="font-condensed font-bold text-white text-[20px] md:text-[25px] xl:text-[30px] leading-[22px] md:leading-[27px] xl:leading-[32px] m-[0px]"
+                >
+                    {t('faqs.secondQuestion')}
+                </h4>
+                <p
+                    class="font-sans font-[400px] text-white text-[15px] xl:text-[20px] leading-[17px] xl:leading-[22px] m-[0px]"
+                >
+                    {t('faqs.secondAnswer')}
+                </p>
+            </div>
+            <div class="faqs-card rounded-[25px] md:rounded-[50px] p-[25px] bg-orange grid gap-y-[15px]">
+                <h4
+                    class="font-condensed font-bold text-white text-[20px] md:text-[25px] xl:text-[30px] leading-[22px] md:leading-[27px] xl:leading-[32px] m-[0px]"    
+                >
+                    {t('faqs.thirdQuestion')}
+                </h4>
+                <p
+                    class="font-sans font-[400px] text-white text-[15px] xl:text-[20px] leading-[17px] xl:leading-[22px] m-[0px]"
+                >
+                    {t('faqs.thirdAnswer')}
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+</section>

@@ -1,0 +1,288 @@
+[
+    {
+      "eu" : {
+
+        "01": {
+          "titulo": "Gertuko gastronomia",
+          "secciones": [
+            {
+              "subtitulo": "Jatetxeak eta Chef Parte-hartzaileak",
+              "contenido": "Gozatu bertako sukaldaritzaz, Gipuzkoako sukaldari eta jatetxe ezagunen parte-hartzearekin. Eskualdeko osagaiak dituzten benetako platerak eskainiko dituzte."
+            },
+            {
+              "subtitulo": "Plater tipikoak eta dastaketak",
+              "contenido": "Bizi ezazu esperientzia gastronomiko paregabea, besteak beste, pintxo, gazta eta sagardo dastaketekin."
+            },
+            {
+              "subtitulo": "⏰ Ordutegia:",
+              "horarios": [
+                {
+                  "evento": "Merkatu gastronomikoa",
+                  "hora": "12:00 - 22:00 (egunero)"
+                },
+                {
+                  "evento": "Dastaketak eta Showcooking-a",
+                  "hora": ["14:00 - 16:00", "19:00 - 21:00"]
+                }
+              ]
+            }
+          ]
+        },
+        "02": {
+          "titulo": "Musika eta Entretenimendua",
+        "secciones": [
+          {
+            "subtitulo": "Kontzertuen programazioa",
+            "contenido": "Errofestek agertokia soinu zirraragarri eta paregabez beteko duten talde berri eta artista ospetsuen aukeraketa bat bilduko du"
+          },
+          {
+            "subtitulo": "Artistak eta Talde Gonbidatuak",
+            "contenido": "Ezagutu askotariko programazioa: folka, rock alternatiboa, elektronika..."
+          },
+          {
+            "subtitulo": "⏰ Ordutegiak eta Eszenatokiak:",
+            "horarios": [
+              { "evento": "Uztailak 4", "hora": "18:00 - 00:00" },
+              { "evento": "Uztailak 5", "hora": "16:00 - 02:00" },
+              { "evento": "Uztailak 6", "hora": "12:00 - 00:00" }
+            ]
+          }
+        ]
+        },
+        "03": {
+          "titulo": "Pintura eta Erakusketak",
+          "secciones": [
+            {
+              "subtitulo": "Galeriak eta Artista Parte-hartzaileak",
+              "contenido": "Ezagutu tokiko artista talentudunak eta ezagutu haien lanak arte bisualari eskainitako gune batean."
+            },
+            {
+              "subtitulo": "Lan Aipagarriak eta Erakusketa Espazioak",
+              "contenido": "Ezagutu erakusketa iraunkorrak, baita zuzeneko esku-hartzeak ere. Jaialdia sormenerako mihise irekia izango da."
+            },
+            {
+              "subtitulo": "⏰ Ordutegia:",
+              "horarios": [
+                { "evento": "Erakusketak", "hora": "Egun osoz jaialdian zehar." },
+                { "evento": "Zuzeneko pintura", "hora": "17:00 - 19:00 (egunero)." }
+              ]
+            }
+          ]
+        }
+      },
+
+      "es" : {
+
+        "01": {
+          "titulo": "Gastronomía Local",
+          "secciones": [
+            {
+              "subtitulo": "Restaurantes y Chefs Participantes",
+              "contenido": "Disfruta de la cocina local con la participación de reconocidos chefs y restaurantes de Gipuzkoa, quienes ofrecerán platos auténticos con ingredientes de la región."
+            },
+            {
+              "subtitulo": "Platos Típicos y Degustaciones",
+              "contenido": "Vive una experiencia gastronómica única con degustaciones de pintxos, quesos y sidras, entre otros manjares."
+            },
+            {
+              "subtitulo": "⏰ Horario:",
+              "horarios": [
+                {
+                  "evento": "Mercado Gastronómico",
+                  "hora": "12:00 - 22:00 (cada día)"
+                },
+                {
+                  "evento": "Degustaciones y Showcooking",
+                  "hora": ["14:00 - 16:00", "19:00 - 21:00"]
+                }
+              ]
+            }
+          ]
+        },
+        "02": {
+          "titulo": "Música y Entretenimiento",
+        "secciones": [
+          {
+            "subtitulo": "Programación de Conciertos",
+            "contenido": "Errofest reúne una selección de bandas emergentes y artistas consagrados que llenarán el escenario con sonidos vibrantes y únicos."
+          },
+          {
+            "subtitulo": "Artistas y Bandas Invitadas",
+            "contenido": "Explora una programación diversa con propuestas que van desde el folk hasta el rock alternativo y la electrónica."
+          },
+          {
+            "subtitulo": "⏰ Horarios y Escenarios:",
+            "horarios": [
+              { "evento": "4 de julio", "hora": "18:00 - 00:00" },
+              { "evento": "5 de julio", "hora": "16:00 - 02:00" },
+              { "evento": "6 de julio", "hora": "12:00 - 00:00" }
+            ]
+          }
+        ]
+        },
+        "03": {
+          "titulo": "Pintura y Exposiciones",
+          "secciones": [
+            {
+              "subtitulo": "Galerías y Artistas Participantes",
+              "contenido": "Conoce a talentosos artistas locales y descubre sus obras en un espacio dedicado al arte visual."
+            },
+            {
+              "subtitulo": "Obras Destacadas y Espacios de Exhibición",
+              "contenido": "Descubre exposiciones permanentes hasta intervenciones en vivo, el festival será un lienzo abierto para la creatividad."
+            },
+            {
+              "subtitulo": "⏰ Horario:",
+              "horarios": [
+                { "evento": "Exposiciones", "hora": "Todo el día durante el festival." },
+                { "evento": "Pintura en Vivo", "hora": "17:00 - 19:00 (cada día)." }
+              ]
+            }
+          ]
+        }
+      },
+
+      "en" : {
+
+        "01": {
+          "titulo": "Local Gastronomy",
+          "secciones": [
+            {
+              "subtitulo": "Participating Restaurants and Chefs",
+              "contenido": "Enjoy local cuisine with the participation of renowned chefs and restaurants from Gipuzkoa, who will offer authentic dishes with ingredients from the region."
+            },
+            {
+              "subtitulo": "Typical Dishes and Tastings",
+              "contenido": "Enjoy a unique gastronomic experience with tastings of pintxos, cheeses and ciders, among other delicacies."
+            },
+            {
+              "subtitulo": "⏰ Schedule:",
+              "horarios": [
+                {
+                  "evento": "Gastronomy Market",
+                  "hora": "12:00 - 22:00 (everyday)"
+                },
+                {
+                  "evento": "Tastings and Showcooking",
+                  "hora": ["14:00 - 16:00", "19:00 - 21:00"]
+                }
+              ]
+            }
+          ]
+        },
+        "02": {
+          "titulo": "Music & Entertainment",
+        "secciones": [
+          {
+            "subtitulo": "Concert Program",
+            "contenido": "Errofest brings together a selection of emerging bands and established artists who will fill the stage with vibrant and unique sounds."
+          },
+          {
+            "subtitulo": "Guest Artists & Bands",
+            "contenido": "Explora una programación diversa con propuestas que van desde el folk hasta el rock alternativo y la electrónica."
+          },
+          {
+            "subtitulo": "⏰ Timetables and Stages:",
+            "horarios": [
+              { "evento": "4 July", "hora": "18:00 - 00:00" },
+              { "evento": "5 July", "hora": "16:00 - 02:00" },
+              { "evento": "6 July", "hora": "12:00 - 00:00" }
+            ]
+          }
+        ]
+        },
+        "03": {
+          "titulo": "Painting & Exhibitions",
+          "secciones": [
+            {
+              "subtitulo": "Participating Galleries and Artists",
+              "contenido": "Meet talented local artists and discover their work in a space dedicated to visual art."
+            },
+            {
+              "subtitulo": "Highlights and Exhibition Spaces",
+              "contenido": "From permanent exhibitions to live interventions, the festival will be an open canvas for creativity."
+            },
+            {
+              "subtitulo": "⏰ Schedule:",
+              "horarios": [
+                { "evento": "Exhibitions", "hora": "All day during the festival." },
+                { "evento": "Live Painting", "hora": "17:00 - 19:00 (everyday)." }
+              ]
+            }
+          ]
+        }
+      },
+
+      "it" : {
+
+        "01": {
+          "titulo": "Gastronomia locale",
+          "secciones": [
+            {
+              "subtitulo": "Ristoranti e chef partecipanti",
+              "contenido": "Godetevi la cucina locale con la partecipazione di rinomati chef e ristoranti di Gipuzkoa, che offriranno piatti autentici con ingredienti della regione."
+            },
+            {
+              "subtitulo": "Piatti tipici e degustazioni",
+              "contenido": "Godetevi un'esperienza gastronomica unica con degustazioni di pintxos, formaggi e sidri, tra le altre prelibatezze."
+            },
+            {
+              "subtitulo": "⏰ Orario:",
+              "horarios": [
+                {
+                  "evento": "Mercato gastronomico",
+                  "hora": "12:00 - 22:00 (ogni giorno)"
+                },
+                {
+                  "evento": "Degustazioni e showcooking",
+                  "hora": ["14:00 - 16:00", "19:00 - 21:00"]
+                }
+              ]
+            }
+          ]
+        },
+        "02": {
+          "titulo": "Musica e intrattenimento",
+        "secciones": [
+          {
+            "subtitulo": "Programma del concerto",
+            "contenido": "L'Errofest riunisce una selezione di band emergenti e artisti affermati che riempiranno il palco con suoni vibranti e unici."
+          },
+          {
+            "subtitulo": "Artisti e band ospiti",
+            "contenido": "Il programma è vario e spazia dal folk al rock alternativo e all'elettronica."
+          },
+          {
+            "subtitulo": "⏰ Orari e fasi:",
+            "horarios": [
+              { "evento": "4 luglio", "hora": "18:00 - 00:00" },
+              { "evento": "5 luglio", "hora": "16:00 - 02:00" },
+              { "evento": "6 luglio", "hora": "12:00 - 00:00" }
+            ]
+          }
+        ]
+        },
+        "03": {
+          "titulo": "Pittura e mostre",
+          "secciones": [
+            {
+              "subtitulo": "Gallerie e artisti partecipanti",
+              "contenido": "Incontrate artisti locali di talento e scoprite le loro opere in uno spazio dedicato all'arte visiva."
+            },
+            {
+              "subtitulo": "Punti di forza e spazi espositivi",
+              "contenido": "Dalle mostre permanenti agli interventi dal vivo, il festival sarà una tela aperta alla creatività."
+            },
+            {
+              "subtitulo": "⏰ Orario:",
+              "horarios": [
+                { "evento": "Mostre", "hora": "Tutto il giorno durante il festival." },
+                { "evento": "Pittura dal vivo", "hora": "17:00 - 19:00 (ogni giorno)." }
+              ]
+            }
+          ]
+        }
+      }
+    }
+]
+  

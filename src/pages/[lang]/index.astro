@@ -1,0 +1,88 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Discover from "../../components/Discover.astro";
+import ImageGrid from "../../components/ImageGrid.astro";
+import EventCard from "../../components/EventCard.astro";
+import "../../styles/global.css";
+import data from "../../data/events.json";
+import Ubication from "../../components/Ubication.astro";
+import Cta from "../../components/CTA.astro";
+import FAQS from "../../components/FAQS.astro";
+import Footer from "../../components/Footer.astro";
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+let lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<script>
+
+  import gsap from "gsap";
+      
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger)
+
+  const fourthSection = document.querySelector('.fourth-section');
+  const cards = document.querySelector('.event-cards');
+  const eventCard = cards?.querySelectorAll('div > section');
+  const middleIndex = Math.floor(eventCard.length / 2);
+ 
+
+  // Function to animate the event information cards
+  gsap.timeline({
+    defaults: {
+      ease: 'power3',
+      duration: 1
+    },
+    scrollTrigger: {
+      trigger: fourthSection,
+      start: 'top 90%',
+      end: 'bottom bottom',
+      scrub: 0.5,
+    }
+  })
+  .from(eventCard, {
+    stagger: {
+      amount: 0.3,
+      from: 'top 20%'
+    },
+    y: window.innerHeight,
+    transformOrigin: '50% 0%',
+    rotation: pos => {
+      const distanceFromCenter = Math.abs(pos - middleIndex);
+      return pos < middleIndex ? distanceFromCenter * 3 : distanceFromCenter * -3;
+    },
+  })  
+ 
+</script>
+
+
+
+<Layout>
+    <Header></Header>
+    <Discover></Discover>
+    <ImageGrid/>
+    <div class="mb-[50px] xl:mb-[100px]"/>
+    <section id={t('url.program')} class="fourth-section px-[25px] md:px-[50px] md:flex md:flex-col lg:flex-row">
+      <div class="w-full lg:w-4/12">
+        <h3 set:html={t('program.title')} class="event-title text-black text-bold font-condensed text-[40px] md:text-[50px] xl:text-[60px] leading-[42px] md:leading-[52px] xl:leading-[62px] m-[0px] mb-[25px]"></h3>
+      </div>
+      <div class="w-full lg:w-8/12 event-cards">
+        {Object.values(data).map((evento) => (
+          <EventCard actualLanguage={lang} data={evento}></EventCard>
+          
+        ))}
+      </div>
+    </section>
+    <div class="mb-[50px] xl:mb-[100px]"/>
+    <Ubication/>
+    <div class="mb-[50px] xl:mb-[100px]"/>
+    <Cta/>
+    <div class="mb-[50px] xl:mb-[100px]"/>
+    <FAQS/>
+    <div class="mb-[50px] xl:mb-[100px]"/>
+    <Footer/>
+</Layout>
+
+
