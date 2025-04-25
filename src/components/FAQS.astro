@@ -16,7 +16,6 @@ const t = useTranslations(lang);
     const faqsTitle = document.querySelectorAll('.faqs-title > span');
     const faqsText = document.querySelectorAll('.faqs-text');
     const faqsCard = document.querySelectorAll('.faqs-grid > div');
-    const middleIndex = Math.floor(faqsCard?.length / 2);
 
     //Function for the animation of the faqs title
     gsap.fromTo(faqsTitle,
@@ -37,7 +36,7 @@ const t = useTranslations(lang);
             ease: 'back.inOut(2)',
             stagger: 0.03,
             scrollTrigger: {
-                trigger: '.seventh-section', 
+                trigger: seventhSection, 
                 start: 'top 30%',
                 end: 'bottom 80%',
                 scrub: true,
@@ -55,7 +54,7 @@ const t = useTranslations(lang);
             opacity: 1,
             duration: 0.1,
             scrollTrigger: {
-                trigger: '.seventh-section',
+                trigger: seventhSection,
                 start: 'top 25%',
                 end: 'bottom 50%',
                 scrub: true,
@@ -65,30 +64,22 @@ const t = useTranslations(lang);
 
 
     // Function to animate the faqs grid
-    gsap.timeline({
-        defaults: {
-            ease: 'power3',
-            duration: 1
+    gsap.fromTo(faqsCard,
+        {
+            opacity: 0,
+            'will-change': 'opacity',
         },
-        scrollTrigger: {
-            trigger: seventhSection,
-            start: 'top 10%',
-            end: 'bottom bottom',
-            scrub: 0.5,
+        {
+            opacity: 1,
+            duration: 0.1,
+            scrollTrigger: {
+                trigger: seventhSection,
+                start: 'top 25%',
+                end: 'bottom 50%',
+                scrub: true,
+            }
         }
-        })
-        .from(faqsCard, {
-        stagger: {
-            amount: 0.3,
-            from: 'top 10%'
-        },
-        y: window.innerHeight,
-        transformOrigin: '50% 0%',
-        rotation: pos => {
-            const distanceFromCenter = Math.abs(pos - middleIndex);
-            return pos < middleIndex ? distanceFromCenter * 3 : distanceFromCenter * -3;
-        },
-    })  
+    ); 
 
 </script>
 
