@@ -85,7 +85,7 @@ export const languages = {
       'site.title': '<span>Errofest:</span> <span>Música,</span> <span>Arte</span> <br class="hidden lg:block"> <span>y </span><span>Cultura</span> <span>en</span> <span>Itsasondo</span>',
       'discover.title': '<span>Descubre</span> <span>la</span> <span>magia</span> <span>de</span> <span>Errofest</span>',
       'discover.text': 'Desde su origen, Errofest ha sido un espacio dedicado a la creatividad y la expresión artística, reuniendo a músicos, artistas y amantes de la cultura en un ambiente único. Este festival no solo fortalece la identidad cultural de la región, sino que también impulsa el talento local, dinamiza la economía y fomenta el intercambio artístico y gastronómico.',
-      'program.title': 'Partes del evento',
+      'program.title': 'Las partes <br class="hidden xl:block"> del evento',
       'ubication.title': '<span>Ubicación</span> <span>y</span> <span>Accesos</span>',
       'ubication.firstSubtitle': 'Mapa Interactivo y Opciones de Transporte',
       'ubication.firstText': 'Consulta nuestra guía para llegar fácilmente al festival, ya sea en coche, transporte público o en bicicleta.',

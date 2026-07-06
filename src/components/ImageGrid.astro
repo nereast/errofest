@@ -82,20 +82,20 @@ import hamburger from '../assets/foto-de-una-hamburgesa.jpg';
         <img class="bg-orange rounded-[25px] w-full h-[350px] object-cover grid-image" src={hamburger.src} fetchpriority="high" alt={t('food.alt')} title={t('food.title')}/>
     </div>
     <div class="hidden md:block main-grid">
-        <div class="flex flex-row mb-[25px] grid-image">
-            <div class="w-5/12 mr-[25px]">
+        <div class="flex flex-row gap-[25px] mb-[25px] grid-image">
+            <div class="w-5/12">
                 <img class="rounded-[50px] md:h-[346px] xl:h-[500px] w-full object-cover" src={mountain.src} fetchpriority="high" alt={t('town.alt')} title={t('town.title')}/>
             </div>
             <div class="w-7/12">
                 <img class="rounded-[50px] md:h-[346px] xl:h-[500px] w-full object-cover" src={concert.src} fetchpriority="high" alt={t('concert.alt')} title={t('concert.title')}/>
             </div>
         </div>
-        <div class="flex flex-row grid-image">
-            <div class="w-5/12 mr-[25px]">
-                <img class="rounded-[50px] md:h-[346px] xl:h-[500px] w-full object-cover" src={market.src} fetchpriority="high" alt={t('market.alt')} title={t('market.title')}/>
-            </div>
+        <div class="flex flex-row gap-[25px] grid-image">
             <div class="w-7/12">
                 <img class="rounded-[50px] md:h-[346px] xl:h-[500px] w-full object-cover" src={hamburger.src} fetchpriority="high" alt={t('food.alt')} title={t('food.title')}/>
+            </div>
+            <div class="w-5/12">
+                <img class="rounded-[50px] md:h-[346px] xl:h-[500px] w-full object-cover" src={market.src} fetchpriority="high" alt={t('market.alt')} title={t('market.title')}/>
             </div>
         </div>
     </div>
