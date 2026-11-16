@@ -78,7 +78,7 @@ const currentLang = Astro.url.pathname.split("/")[1] || "en";
           </nav>
       
           <div class="hidden xl:w-1/12 xl:flex justify-end">
-            <select class="language-selector-desktop bg-transparent border-none font-sans font-bold text-white text-[20px] m-[0px]">
+            <select class="language-selector-desktop bg-transparent border-none font-sans font-bold text-white text-[20px] m-[0px]" aria-label="Selecciona el idioma">
                 {Object.entries(languages).map(([lang, label]) => (
                   <option value={traslatedPath("/", lang)} selected={lang == currentLang} class="font-sans font-bold text-white text-[20px] m-[0px] no-underline">
                     {label}
@@ -90,7 +90,7 @@ const currentLang = Astro.url.pathname.split("/")[1] || "en";
       
           <div class="flex justify-end items-center w-6/12 xl:hidden">
             <div>
-                <select class="language-selector-mobile bg-transparent border-none font-sans font-bold text-white text-[20px] m-[0px]">
+                <select class="language-selector-mobile bg-transparent border-none font-sans font-bold text-white text-[20px] m-[0px]" aria-label="Selecciona el idioma">
                     {Object.entries(languages).map(([lang, label]) => (
                       <option value={traslatedPath("/", lang)} selected={lang == currentLang} class="font-sans font-bold text-white text-[20px] m-[0px] no-underline">
                         {label}
