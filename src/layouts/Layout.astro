@@ -1,33 +1,99 @@
 ---
+// Imports de Astro y dependencias
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { HeadHrefLangs } from 'astro-i18next/components';
+import { getLangFromUrl } from '../i18n/utils';
+
+// Tipado de props
 export type Props = {
   title: string;
 };
-const { title } = Astro.props;
-import { HeadHrefLangs } from "astro-i18next/components";
-import { getLangFromUrl } from '../i18n/utils';
 
-const language = getLangFromUrl(Astro.url);
-import { ClientRouter } from "astro:transitions";
+// Extraer props
+const { title } = Astro.props;
+
+// Configuración de idioma
+const language = getLangFromUrl(Astro.url) || 'es'; // Valor por defecto: 'es'
+
+// Configuración de fuentes (puedes mover esto a un archivo de configuración)
+const fonts = [
+  {
+    rel: 'preconnect',
+    href: 'https://fonts.googleapis.com',
+  },
+  {
+    rel: 'preconnect',
+    href: 'https://fonts.gstatic.com',
+    crossorigin: true,
+  },
+  {
+    rel: 'stylesheet',
+    href: 'https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap',
+  },
+  {
+    rel: 'stylesheet',
+    href: 'https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap',
+  },
+];
+
+// Metaetiquetas esenciales
+const metaTags = [
+  { charset: 'utf-8' },
+  { name: 'viewport', content: 'width=device-width' },
+  { name: 'generator', content: Astro.generator },
+  { name: 'description', content: 'Festival de música Errofest: Disfruta de la mejor música en directo.' },
+  { name: 'theme-color', content: '#1a1a1a' }, // Color de tema para móviles
+  { property: 'og:title', content: title },
+  { property: 'og:description', content: 'Festival de música Errofest: Disfruta de la mejor música en directo.' },
+  { property: 'og:type', content: 'website' },
+  { property: 'og:url', content: Astro.request.url },
+  { name: 'twitter:card', content: 'summary_large_image' },
+  { name: 'twitter:title', content: title },
+  { name: 'twitter:description', content: 'Festival de música Errofest: Disfruta de la mejor música en directo.' },
+];
 ---
 
 <html lang={language}>
   <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.png">
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <ClientRouter />
+    <!-- Metaetiquetas esenciales -->
+    {metaTags.map((meta) => (
+      <meta
+        {...meta}
+        key={Object.values(meta).join()}
+      />
+    ))}
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.png" />
+
+    <!-- Preconectar a fuentes -->
+    {fonts.slice(0, 2).map((font) => (
+      <link
+        {...font}
+        key={font.href}
+      />
+    ))}
+
+    <!-- Cargar fuentes -->
+    {fonts.slice(2).map((font) => (
+      <link
+        {...font}
+        key={font.href}
+      />
+    ))}
+
+    <!-- HeadHrefLangs para hreflang y alternativas de idioma -->
     <HeadHrefLangs />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <title>Errofest</title>
+
+    <!-- Router de transiciones -->
+    <ClientRouter />
+
+    <!-- Título de la página -->
+    <title>{title}</title>
   </head>
+
   <body style="margin: 0 !important; min-width: min-content;">
-    <slot />   
+    <slot />
   </body>
-</html>  
-
-
+</html>
