@@ -25,8 +25,8 @@ module.exports = {
         xl: '1280px'
       },
       backgroundImage: {
-        'header': "url('../assets/gente-viendo-un-concierto-de-musica-en-la-naturaleza.jpg')",
-        'cta': "url('../assets/grupo-de-chicas-pasandoselo-bien-en-un-concierto.jpg');"
+        'header': "url('../assets/gente-viendo-un-concierto-de-musica-en-la-naturaleza.webp')",
+        'cta': "url('../assets/grupo-de-chicas-pasandoselo-bien-en-un-concierto.webp');"
       },
 
       
