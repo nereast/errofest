@@ -63,7 +63,7 @@ const currentLang = Astro.url.pathname.split("/")[1] || "en";
         
           <div class="w-6/12 xl:w-2/12 grid content-center">
             <a href={`#`+t('url.home')}>
-                <img class="h-[21px] md:h-[47px] md:w-[200px]" id="logotype" src={logotype.src} fetchpriority="high" alt={t('logo.alt')} title={t('logo.title')}/>
+                <img class="h-[21px] md:h-[47px] md:w-[200px]" id="logotype" src={logotype.src} fetchpriority="high" alt={t('logo.alt')} title={t('logo.title')} height="21" width="200"/>
             </a>
           </div>
       
