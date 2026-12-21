@@ -22,7 +22,32 @@ import hamburger from '../assets/foto-de-una-hamburgesa.webp';
   const mobileIndex = Math.floor(mobileGrid?.length / 2);
   
   // Function to animate the image grid for the large screens
-  gsap.timeline({
+  // gsap.timeline({
+  //     defaults: {
+  //       ease: 'power3',
+  //       duration: 1
+  //     },
+  //     scrollTrigger: {
+  //       trigger: thirdSection,
+  //       start: 'top 90%',
+  //       end: 'bottom bottom',
+  //       scrub: 0.5,
+  //     }
+  //   })
+  //   .from(gridImages, {
+  //     stagger: {
+  //       amount: 0.3,
+  //       from: 'top 20%'
+  //     },
+  //     y: window.innerHeight,
+  //     transformOrigin: '50% 0%',
+  //     rotation: pos => {
+  //       const distanceFromCenter = Math.abs(pos - middleIndex);
+  //       return pos < middleIndex ? distanceFromCenter * 3 : distanceFromCenter * -3;
+  //     },
+  // })  
+
+    gsap.timeline({
       defaults: {
         ease: 'power3',
         duration: 1
@@ -37,7 +62,7 @@ import hamburger from '../assets/foto-de-una-hamburgesa.webp';
     .from(gridImages, {
       stagger: {
         amount: 0.3,
-        from: 'top 20%'
+        from: 'start'
       },
       y: window.innerHeight,
       transformOrigin: '50% 0%',
@@ -48,7 +73,32 @@ import hamburger from '../assets/foto-de-una-hamburgesa.webp';
   })  
 
   // Function to animate the image grid for the mobile screens
-  gsap.timeline({
+  // gsap.timeline({
+  //     defaults: {
+  //       ease: 'power3',
+  //       duration: 1
+  //     },
+  //     scrollTrigger: {
+  //       trigger: thirdSection,
+  //       start: 'top 100%',
+  //       end: 'bottom bottom',
+  //       scrub: 0.5,
+  //     }
+  //   })
+  //   .from(mobileGrid, {
+  //     stagger: {
+  //       amount: 0.3,
+  //       from: 'top 10%',
+  //     },
+  //     y: window.innerHeight,
+  //     transformOrigin: '50% 0%',
+  //     rotation: pos => {
+  //       const distanceFromCenter = Math.abs(pos - mobileIndex);
+  //       return pos < mobileIndex ? distanceFromCenter * 3 : distanceFromCenter * -3;
+  //     },
+  // }) 
+
+    gsap.timeline({
       defaults: {
         ease: 'power3',
         duration: 1
@@ -63,7 +113,7 @@ import hamburger from '../assets/foto-de-una-hamburgesa.webp';
     .from(mobileGrid, {
       stagger: {
         amount: 0.3,
-        from: 'top 10%',
+        from: 'start',
       },
       y: window.innerHeight,
       transformOrigin: '50% 0%',
@@ -71,7 +121,9 @@ import hamburger from '../assets/foto-de-una-hamburgesa.webp';
         const distanceFromCenter = Math.abs(pos - mobileIndex);
         return pos < mobileIndex ? distanceFromCenter * 3 : distanceFromCenter * -3;
       },
-  })  
+  }) 
+   
+
 </script>
 
 <section class="px-[25px] md:px-[50px] third-section">

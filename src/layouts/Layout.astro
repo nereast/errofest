@@ -51,7 +51,7 @@ const metaTags = [
     {metaTags.map((meta) => (
       <meta
         {...meta}
-        key={Object.values(meta).join()}
+        aria-keyshortcuts={Object.values(meta).join()}
       />
     ))}
 
@@ -59,13 +59,13 @@ const metaTags = [
     {fonts.slice(0, 2).map((font) => (
       <link
         {...font}
-        key={font.href}
+        aria-keyshortcuts={font.href}
       />
     ))}
     {fonts.slice(2).map((font) => (
       <link
         {...font}
-        key={font.href}
+        aria-keyshortcuts={font.href}
       />
     ))}
 

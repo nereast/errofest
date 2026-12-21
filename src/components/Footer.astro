@@ -15,9 +15,9 @@ const t = useTranslations(lang);
   //Function for displaying the year
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('.year').forEach(item => {
-      item.textContent = new Date().getFullYear();
+        item.textContent = new Date().getFullYear().toString();
     });
-  });
+});
 
 </script>
 
